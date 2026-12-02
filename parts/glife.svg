@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 300" role="img" aria-label="플렉스 센서 분압 회로와 접촉 저항 위치">
+          <g fill="none" stroke="#0f0f0f" stroke-width="1.8">
+            <line x1="120" y1="30" x2="120" y2="52"/>
+            <rect x="104" y="52" width="32" height="58"/>
+            <line x1="88" y1="104" x2="152" y2="58"/><polyline points="142,58 152,58 152,68"/>
+            <line x1="120" y1="110" x2="120" y2="126"/>
+            <rect x="110" y="126" width="20" height="30" stroke="#b42318"/>
+            <line x1="120" y1="156" x2="120" y2="180"/>
+            <line x1="120" y1="180" x2="240" y2="180"/>
+            <line x1="120" y1="180" x2="120" y2="196"/>
+            <rect x="104" y="196" width="32" height="52"/>
+            <line x1="120" y1="248" x2="120" y2="266"/>
+            <line x1="100" y1="266" x2="140" y2="266"/><line x1="107" y1="273" x2="133" y2="273"/><line x1="114" y1="280" x2="126" y2="280"/>
+          </g>
+          <circle cx="120" cy="141" r="30" fill="#b423180f" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="120" cy="180" r="4" fill="#0f0f0f"/>
+          <g font-family="Pretendard, Malgun Gothic, sans-serif" font-size="14" fill="#0f0f0f">
+            <text x="104" y="22">5V</text>
+            <text x="166" y="86">플렉스 센서 (손가락 10개)</text>
+            <text x="166" y="138" fill="#b42318">연결부 접촉 저항</text>
+            <text x="166" y="156" fill="#b42318">움직임·땀에 따라 변동</text>
+            <text x="250" y="185">아두이노 아날로그 입력</text>
+            <text x="148" y="227">10 kΩ</text>
+          </g>
+          <g font-family="Pretendard, Malgun Gothic, sans-serif">
+            <line x1="420" y1="40" x2="420" y2="270" stroke="#c9cac3"/>
+            <text x="450" y="70" font-size="13" fill="#5f6166">해결</text>
+            <text x="450" y="98" font-size="20" font-weight="700" fill="#067647">납땜으로 접촉 고정</text>
+            <text x="450" y="126" font-size="20" font-weight="700" fill="#067647">실리콘 본드로 눌러 고정</text>
+            <text x="450" y="176" font-size="13" fill="#5f6166">18채널 = 플렉스 10 + IMU 2</text>
+            <text x="450" y="196" font-size="13" fill="#5f6166">(IMU는 쿼터니언 4값)</text>
+          </g>
+        </svg>

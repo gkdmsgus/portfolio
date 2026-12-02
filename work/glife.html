@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLife · 하은현 포트폴리오</title>
+<meta name="description" content="흔들리던 센서 값의 원인을 연결부 접촉 저항에서 찾아, 우수상과 특허 출원까지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GLife · 하은현 포트폴리오">
+<meta property="og:description" content="흔들리던 센서 값의 원인을 연결부 접촉 저항에서 찾아, 우수상과 특허 출원까지.">
+<meta property="og:image" content="https://gkdmsgus.github.io/portfolio/img/og.jpg">
+<meta property="og:url" content="https://gkdmsgus.github.io/portfolio/work/glife.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="work">
+<header class="top">
+  <div class="brand"><a href="../index.html">◆ 하은현</a></div>
+  <div><nav><a class="ul on" href="../index.html#work">작업</a>, <a class="ul" href="../index.html#skills">기술</a>, <a class="ul" href="../index.html#awards">수상·자격</a>, <a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락</a></nav></div>
+  <div class="right"><span id="clock">서울</span><a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락하기</a></div>
+</header>
+<div class="grid">
+<aside class="col-l">
+  <div>
+    <a class="back" href="../index.html#work">← 전체 작업</a>
+    <h1 class="p-name">GLife</h1>
+    <div><span class="kind hw">하드웨어</span></div>
+    <ul class="meta"><li><span class="k">기간</span><span>2025.05 ~ 2025.11</span></li><li><span class="k">역할</span><span>하드웨어 · AI (장갑 회로 · 데이터 수집)</span></li><li><span class="k">팀</span><span>프론트 · 백엔드 · 하드웨어/AI 세 파트</span></li><li><span class="k">기술</span><span>릴리패드 아두이노 · 플렉스 센서 · IMU · 전도성 실 · 실리콘 본드(RTV-103)</span></li></ul>
+  </div>
+  <ul class="toc"><li><a href="#c1"><b>01</b>손을 움직이면 값이 흔들렸다</a></li></ul>
+</aside>
+
+<main class="col-c">
+  <div class="p-hero" data-reveal><figure style="margin:0"><div class="frame svgbox" style="aspect-ratio:16/8"><svg class="illust" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="일러스트: 손등에 릴리패드 아두이노, 손가락마다 플렉스 센서, 전도성 실과 실리콘 고정점, 손목 IMU가 달린 장갑 (실물 사진 아님)" xmlns="http://www.w3.org/2000/svg"><title>일러스트: 손등에 릴리패드 아두이노, 손가락마다 플렉스 센서, 전도성 실과 실리콘 고정점, 손목 IMU가 달린 장갑 (실물 사진 아님)</title><defs><filter id="sh-glife" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1600" height="1000" fill="#e9eae4"/><ellipse cx="820" cy="610" rx="420" ry="300" fill="#5c6152" opacity=".26" filter="url(#sh-glife)"/><g transform="translate(800 560) rotate(-14) scale(1.02)"><rect x="-150" y="220" width="300" height="190" rx="36" fill="#4a4f57"/><line x1="-140" y1="240" x2="140" y2="240" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="264" x2="140" y2="264" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="288" x2="140" y2="288" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="312" x2="140" y2="312" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="336" x2="140" y2="336" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="360" x2="140" y2="360" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="384" x2="140" y2="384" stroke="#565b63" stroke-width="3"/><rect x="-200" y="-170" width="400" height="430" rx="130" fill="#3a3e45"/><rect x="-189.0" y="-410" width="78" height="290" rx="39.0" fill="#3a3e45" transform="rotate(-8 -150 -160)"/><rect x="-96.0" y="-475" width="82" height="340" rx="41.0" fill="#3a3e45" transform="rotate(-2 -55 -175)"/><rect x="-1.0" y="-455" width="82" height="325" rx="41.0" fill="#3a3e45" transform="rotate(3 40 -170)"/><rect x="92.0" y="-380" width="76" height="270" rx="38.0" fill="#3a3e45" transform="rotate(9 130 -150)"/><rect x="-40" y="-60" width="80" height="230" rx="40" fill="#3a3e45" transform="rotate(-52 -190 60) translate(-190 -10)"/><g transform="rotate(-8 -150 -160)"><rect x="-162" y="-380" width="24" height="240" rx="6" fill="#1b1d20"/><rect x="-162" y="-156" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(-2 -55 -175)"><rect x="-67" y="-445" width="24" height="290" rx="6" fill="#1b1d20"/><rect x="-67" y="-171" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(3 40 -170)"><rect x="28" y="-425" width="24" height="275" rx="6" fill="#1b1d20"/><rect x="28" y="-166" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(9 130 -150)"><rect x="118" y="-350" width="24" height="220" rx="6" fill="#1b1d20"/><rect x="118" y="-146" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(-52 -190 60) translate(-190 -10)"><rect x="-12" y="-40" width="24" height="170" rx="6" fill="#1b1d20"/><rect x="-12" y="130" width="24" height="24" rx="4" fill="#c9ccd0"/></g><path d="M-145.8,-130.3 Q-52.9,-25.1 -40.8,-22.1" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-145.8" cy="-130.3" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M-54.0,-145.0 Q-7.0,-32.5 -15.1,-26.2" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-54.0" cy="-145.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M38.4,-140.0 Q39.2,-30.0 10.8,-24.8" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="38.4" cy="-140.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M125.3,-120.4 Q82.7,-20.2 35.1,-19.3" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="125.3" cy="-120.4" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M-150.0,120.0 Q-55.0,100.0 -42.0,48.0" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-150.0" cy="120.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><circle cx="0" cy="20" r="86" fill="#6a2c9e" stroke="#4c1f73" stroke-width="3"/><circle cx="72.0" cy="20.0" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="64.9" cy="51.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="44.9" cy="76.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="16.0" cy="90.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-16.0" cy="90.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-44.9" cy="76.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-64.9" cy="51.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-72.0" cy="20.0" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-64.9" cy="-11.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-44.9" cy="-36.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-16.0" cy="-50.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="16.0" cy="-50.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="44.9" cy="-36.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="64.9" cy="-11.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><rect x="-26" y="-6" width="52" height="52" rx="4" fill="#15161a" transform="rotate(45 0 20)"/><rect x="-48" y="262" width="96" height="70" rx="6" fill="#1f5fbf" stroke="#133b78" stroke-width="2"/><rect x="-14" y="282" width="28" height="28" rx="2" fill="#15161a"/><path d="M0,262 Q-30,190 0,106" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6"/><ellipse cx="0" cy="262" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/></g></svg></div><figcaption class="g" style="font-size:12.5px;padding-top:7px">코드로 그린 일러스트 (실물 사진 아님): 손등의 릴리패드, 손가락 플렉스 센서, 전도성 실과 실리콘 고정점, 손목 IMU</figcaption></figure></div>
+  <div class="p-head" data-reveal><h1>흔들리는 센서 값, 원인은 회로의 연결부</h1><p>장갑으로 손 동작을 읽어 가상환경 산업안전 훈련 동작을 평가하는 졸업작품입니다. 양손 플렉스 센서 10개와 손목 IMU 2개로 18채널 장갑 회로를 만들고, 팀의 DTW 기반 동작 평가에 쓸 데이터를 수집했습니다.</p></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="frame svgbox"><svg viewBox="0 0 640 300" role="img" aria-label="플렉스 센서 분압 회로와 접촉 저항 위치">
+          <g fill="none" stroke="#0f0f0f" stroke-width="1.8">
+            <line x1="120" y1="30" x2="120" y2="52"/>
+            <rect x="104" y="52" width="32" height="58"/>
+            <line x1="88" y1="104" x2="152" y2="58"/><polyline points="142,58 152,58 152,68"/>
+            <line x1="120" y1="110" x2="120" y2="126"/>
+            <rect x="110" y="126" width="20" height="30" stroke="#b42318"/>
+            <line x1="120" y1="156" x2="120" y2="180"/>
+            <line x1="120" y1="180" x2="240" y2="180"/>
+            <line x1="120" y1="180" x2="120" y2="196"/>
+            <rect x="104" y="196" width="32" height="52"/>
+            <line x1="120" y1="248" x2="120" y2="266"/>
+            <line x1="100" y1="266" x2="140" y2="266"/><line x1="107" y1="273" x2="133" y2="273"/><line x1="114" y1="280" x2="126" y2="280"/>
+          </g>
+          <circle cx="120" cy="141" r="30" fill="#b423180f" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <circle cx="120" cy="180" r="4" fill="#0f0f0f"/>
+          <g font-family="Pretendard, Malgun Gothic, sans-serif" font-size="14" fill="#0f0f0f">
+            <text x="104" y="22">5V</text>
+            <text x="166" y="86">플렉스 센서 (손가락 10개)</text>
+            <text x="166" y="138" fill="#b42318">연결부 접촉 저항</text>
+            <text x="166" y="156" fill="#b42318">움직임·땀에 따라 변동</text>
+            <text x="250" y="185">아두이노 아날로그 입력</text>
+            <text x="148" y="227">10 kΩ</text>
+          </g>
+          <g font-family="Pretendard, Malgun Gothic, sans-serif">
+            <line x1="420" y1="40" x2="420" y2="270" stroke="#c9cac3"/>
+            <text x="450" y="70" font-size="13" fill="#5f6166">해결</text>
+            <text x="450" y="98" font-size="20" font-weight="700" fill="#067647">납땜으로 접촉 고정</text>
+            <text x="450" y="126" font-size="20" font-weight="700" fill="#067647">실리콘 본드로 눌러 고정</text>
+            <text x="450" y="176" font-size="13" fill="#5f6166">18채널 = 플렉스 10 + IMU 2</text>
+            <text x="450" y="196" font-size="13" fill="#5f6166">(IMU는 쿼터니언 4값)</text>
+          </g>
+        </svg></div><figcaption>센서 값은 10 kΩ 분압으로 읽습니다. 전도성 실 연결부의 저항이 바뀌면 그 변동이 같은 경로로 들어갑니다 (설명용 회로도)</figcaption></figure></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="board"><div><b>18</b><span>장갑 회로 채널 (플렉스 10 + IMU 2)</span></div><div><b>우수상</b><span>동양미래대 EXPO 졸업전시회</span></div><div><b>특허</b><span>출원 10-2026-0141007, 공동 발명자</span></div></div></figure></div>
+  
+  <section class="case" id="c1" data-reveal>
+    <div class="case-h"><span class="num">01</span><h2>손을 움직이면 값이 흔들렸다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">손을 움직이면 센서 값이 흔들려 데이터를 쓸 수 없었습니다.</dd><dt class="c">원인</dt><dd class="c">플렉스 센서는 저항 변화를 10 kΩ 분압으로 읽는 구조라, 전도성 실과 센서·보드가 만나는 연결부의 접촉 저항이 움직임과 땀에 따라 바뀌면 그 변동이 값에 그대로 섞였습니다.</dd><dt class="s">해결</dt><dd class="s">연결부를 납땜해 접촉을 고정하고 실리콘 본드(RTV-103)로 눌러 움직임·습기에 의한 변동을 막았습니다.</dd><dt class="r">결과</dt><dd class="r">값 안정, 데이터 수집 성공. 졸업전시회 우수상, 특허 출원(공동 발명자)</dd></dl>
+  </section>
+  <a class="nextbig" href="demi.html"><small>다음 작업</small><b>Demi <i>→</i></b></a>
+  <footer><span>Designed &amp; built by 하은현</span><span>© 2026</span></footer>
+</main>
+<aside class="col-r">
+  <div>
+    <div class="status"><i></i>신입 구직 중 · 백엔드 · 인프라 · 임베디드</div>
+    <a class="next-mini" href="demi.html"><div class="frame"><svg class="illust" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="일러스트: 나무 받침 위 분리수거 칸 세 개, 그 위 리니어 레일에 실린 투입구와 서보, 기둥 위 라즈베리파이 카메라 (실물 사진 아님)" xmlns="http://www.w3.org/2000/svg"><title>일러스트: 나무 받침 위 분리수거 칸 세 개, 그 위 리니어 레일에 실린 투입구와 서보, 기둥 위 라즈베리파이 카메라 (실물 사진 아님)</title><defs><filter id="sh-demi" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1600" height="1000" fill="#e9eae4"/><polygon points="700.0,430.2 1277.3,763.5 1042.9,898.8 465.7,565.5" fill="#5c6152" opacity=".28" filter="url(#sh-demi)"/><polygon points="499.9,565.5 1042.9,879.0 1042.9,859.2 499.9,545.7" fill="#ac8454" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1243.0,763.5 1042.9,879.0 1042.9,859.2 1243.0,743.7" fill="#8c6c45" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="700.0,430.2 1243.0,743.7 1042.9,859.2 499.9,545.7" fill="#d2ac7e" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="585.7,496.2 602.8,506.1 602.8,110.1 585.7,100.2" fill="#ac8454" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="631.4,489.6 602.8,506.1 602.8,110.1 631.4,93.6" fill="#8c6c45" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="614.3,83.7 631.4,93.6 602.8,110.1 585.7,100.2" fill="#d2ac7e" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="562.8,549.0 705.7,631.5 705.7,499.5 562.8,417.0" fill="#285fb8" stroke="#1c4380" stroke-width="1.2" stroke-linejoin="round"/><polygon points="848.6,549.0 705.7,631.5 705.7,499.5 848.6,417.0" fill="#214e96" stroke="#1c4380" stroke-width="1.2" stroke-linejoin="round"/><polygon points="705.7,334.5 848.6,417.0 705.7,499.5 562.8,417.0" fill="#5489dd" stroke="#1c4380" stroke-width="1.2" stroke-linejoin="round"/><polygon points="705.7,344.4 831.5,417.0 705.7,489.6 580.0,417.0" fill="#153260"/><polygon points="734.3,648.0 877.2,730.5 877.2,598.5 734.3,516.0" fill="#0f8c5c" stroke="#0b6240" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1020.1,648.0 877.2,730.5 877.2,598.5 1020.1,516.0" fill="#0d724b" stroke="#0b6240" stroke-width="1.2" stroke-linejoin="round"/><polygon points="877.2,433.5 1020.1,516.0 877.2,598.5 734.3,516.0" fill="#3db486" stroke="#0b6240" stroke-width="1.2" stroke-linejoin="round"/><polygon points="877.2,443.4 1002.9,516.0 877.2,588.6 751.4,516.0" fill="#084930"/><polygon points="905.8,747.0 1048.7,829.5 1048.7,697.5 905.8,615.0" fill="#777b81" stroke="#53565a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1191.6,747.0 1048.7,829.5 1048.7,697.5 1191.6,615.0" fill="#616469" stroke="#53565a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1048.7,532.5 1191.6,615.0 1048.7,697.5 905.8,615.0" fill="#9fa3a9" stroke="#53565a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1048.7,542.4 1174.4,615.0 1048.7,687.6 922.9,615.0" fill="#3e4044"/><polygon points="1111.5,799.8 1128.7,809.7 1128.7,413.7 1111.5,403.8" fill="#ac8454" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1157.3,793.2 1128.7,809.7 1128.7,413.7 1157.3,397.2" fill="#8c6c45" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1140.1,387.3 1157.3,397.2 1128.7,413.7 1111.5,403.8" fill="#d2ac7e" stroke="#9c744a" stroke-width="1.2" stroke-linejoin="round"/><polygon points="588.5,118.4 1131.5,431.8 1131.5,408.7 588.5,95.3" fill="#9fa3a7" stroke="#7d8288" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1154.4,418.6 1131.5,431.8 1131.5,408.7 1154.4,395.5" fill="#828488" stroke="#7d8288" stroke-width="1.2" stroke-linejoin="round"/><polygon points="611.4,82.1 1154.4,395.5 1131.5,408.7 588.5,95.3" fill="#c6c9cd" stroke="#7d8288" stroke-width="1.2" stroke-linejoin="round"/><polygon points="797.2,298.2 894.3,354.3 894.3,304.8 797.2,248.7" fill="#404449"/><polygon points="934.3,331.2 894.3,354.3 894.3,304.8 934.3,281.7" fill="#34373b"/><polygon points="837.2,225.6 934.3,281.7 894.3,304.8 797.2,248.7" fill="#6b6f74"/><polygon points="751.4,420.3 882.9,496.2 882.9,384.0 751.4,308.1" fill="#c0c8d0" fill-opacity="0.55" stroke="#9fb3c4" stroke-width="1.2" stroke-linejoin="round"/><polygon points="980.1,440.1 882.9,496.2 882.9,384.0 980.1,327.9" fill="#9ca3a9" fill-opacity="0.55" stroke="#9fb3c4" stroke-width="1.2" stroke-linejoin="round"/><polygon points="848.6,252.0 980.1,327.9 882.9,384.0 751.4,308.1" fill="#f4f8fb" fill-opacity="0.55" stroke="#9fb3c4" stroke-width="1.2" stroke-linejoin="round"/><polygon points="945.8,446.7 980.1,466.5 980.1,420.3 945.8,400.5" fill="#1b367b" stroke="#13285c" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1008.7,450.0 980.1,466.5 980.1,420.3 1008.7,403.8" fill="#162c64" stroke="#13285c" stroke-width="1.2" stroke-linejoin="round"/><polygon points="974.4,384.0 1008.7,403.8 980.1,420.3 945.8,400.5" fill="#4762a3" stroke="#13285c" stroke-width="1.2" stroke-linejoin="round"/><polygon points="848.6,364.2 980.1,440.1 950.1,510.1 818.6,434.2" fill="#cfdbe6" fill-opacity=".75" stroke="#9fb3c4" stroke-width="1.2"/><polygon points="1048.7,420.3 1123.0,463.2 1123.0,450.0 1048.7,407.1" fill="#1b6935" stroke="#0f4d25" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1220.1,407.1 1123.0,463.2 1123.0,450.0 1220.1,393.9" fill="#16552b" stroke="#0f4d25" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1145.8,351.0 1220.1,393.9 1123.0,450.0 1048.7,407.1" fill="#479261" stroke="#0f4d25" stroke-width="1.2" stroke-linejoin="round"/><polygon points="1117.3,387.3 1145.8,403.8 1145.8,393.9 1117.3,377.4" fill="#adafb3"/><polygon points="1174.4,387.3 1145.8,403.8 1145.8,393.9 1174.4,377.4" fill="#8d8f92"/><polygon points="1145.8,360.9 1174.4,377.4 1145.8,393.9 1117.3,377.4" fill="#d3d5d8"/><polygon points="1071.5,420.3 1094.4,433.5 1094.4,407.1 1071.5,393.9" fill="#16181a"/><polygon points="1117.3,420.3 1094.4,433.5 1094.4,407.1 1117.3,393.9" fill="#121415"/><polygon points="1094.4,380.7 1117.3,393.9 1094.4,407.1 1071.5,393.9" fill="#434546"/><circle cx="1083.0" cy="407.1" r="7" fill="#0b0c0d"/><circle cx="1081.0" cy="405.1" r="2.5" fill="#7da7ff"/><path d="M1123.0,370.8 C1083.0,490.8 1077.2,370.2 997.2,430.2" fill="none" stroke="#e0473a" stroke-width="3.2" stroke-linecap="round"/><path d="M1123.0,374.8 C1083.0,490.8 1077.2,370.2 997.2,433.2" fill="none" stroke="#f2b632" stroke-width="3.2" stroke-linecap="round"/><path d="M1123.0,378.8 C1083.0,490.8 1077.2,370.2 997.2,436.2" fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round"/></svg><span class="aibadge">일러스트 · 실물 아님</span></div>
+      <div class="reel-cap"><span>다음 작업 · <b>Demi</b></span><span class="g">→</span></div></a>
+    <div class="side-sec"><h3>요즘 하는 일</h3><ul class="now"><li><b>Align-it</b><span>졸업작품 마무리 · DB · 인프라</span></li><li><b>SchemaForge</b><span>개발과 젯슨 서버 운영</span></li><li><b>K1A1 RC 탱크</b><span>3D 설계, 출력 전</span></li><li><b>AI 기초</b><span>11단원 공부, 연말까지</span></li></ul></div>
+    <div class="side-sec"><h3>학력 · 자격</h3><ul class="now">
+      <li><b>동양미래대학교</b><span>컴퓨터소프트웨어공학과 · 졸업 예정</span></li>
+      <li><b>국가기술자격</b><span>전자캐드기능사 · 전자기능사</span></li>
+    </ul></div>
+  </div>
+  <div class="contact">
+    <div><a class="ul" href="mailto:gkdmsgus0422@gmail.com">gkdmsgus0422@gmail.com</a><br><a class="ul g" href="https://github.com/gkdmsgus">github.com/gkdmsgus</a></div>
+    <span class="g">© 2026</span>
+  </div>
+</aside>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

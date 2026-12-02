@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebble · 하은현 포트폴리오</title>
+<meta name="description" content="같은 초에 재발급하면 같은 토큰이 나오던 문제를 jti와 CAS로 해결. 6인 백엔드 팀장.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pebble · 하은현 포트폴리오">
+<meta property="og:description" content="같은 초에 재발급하면 같은 토큰이 나오던 문제를 jti와 CAS로 해결. 6인 백엔드 팀장.">
+<meta property="og:image" content="https://gkdmsgus.github.io/portfolio/img/og.jpg">
+<meta property="og:url" content="https://gkdmsgus.github.io/portfolio/work/pebble.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="work">
+<header class="top">
+  <div class="brand"><a href="../index.html">◆ 하은현</a></div>
+  <div><nav><a class="ul on" href="../index.html#work">작업</a>, <a class="ul" href="../index.html#skills">기술</a>, <a class="ul" href="../index.html#awards">수상·자격</a>, <a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락</a></nav></div>
+  <div class="right"><span id="clock">서울</span><a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락하기</a></div>
+</header>
+<div class="grid">
+<aside class="col-l">
+  <div>
+    <a class="back" href="../index.html#work">← 전체 작업</a>
+    <h1 class="p-name">Pebble</h1>
+    <div><span class="kind be">백엔드</span><span class="kind inf">인프라</span></div>
+    <ul class="meta"><li><span class="k">기간</span><span>2026.05 ~ 2026.08</span></li><li><span class="k">역할</span><span>백엔드 팀장 · 회원관리 · 팔로우</span></li><li><span class="k">팀</span><span>6인</span></li><li><span class="k">기술</span><span>Node.js 20 · Express · TypeScript · Prisma · MySQL 8 · AWS EC2 · Docker Compose · Nginx · GitHub Actions</span></li><li><span class="k">링크</span><span><a class="ul" href="https://pebble.it.kr/api-docs">API 문서 (운영 중) ↗</a><br><a class="ul" href="https://github.com/umc-pebble/Pebble-Backend">백엔드 저장소 ↗</a><br><a class="ul" href="https://github.com/umc-pebble/Pebble-Frontend">프론트 저장소 ↗</a><br></span></li></ul>
+  </div>
+  <ul class="toc"><li><a href="#c1"><b>01</b>토큰 회전이 실제로는 돌지 않았다</a></li><li><a href="#c2"><b>02</b>메일이 실패하면 비밀번호만 바뀌었다</a></li><li><a href="#c3"><b>03</b>내 미들웨어가 남의 공개 API를 막았다</a></li></ul>
+</aside>
+
+<main class="col-c">
+  <div class="p-hero" data-reveal><figure style="margin:0"><div class="frame" style="aspect-ratio:auto"><img src="../img/web-pebble-landing.jpg" alt="팀 웹 화면 · 첫 페이지 (프론트 저장소를 받아 운영 API에 연결해 로컬 빌드, 로그인 전 화면)" style="height:auto"></div><figcaption class="g" style="font-size:12.5px;padding-top:7px">팀 웹 화면 · 첫 페이지 (프론트 저장소를 받아 운영 API에 연결해 로컬 빌드, 로그인 전 화면)</figcaption></figure></div>
+  <div class="p-head" data-reveal><h1>같은 초에 두 번 부르면 같은 토큰이 나오던 문제</h1><p>목표를 카테고리 → 마일스톤 → 할 일로 관리하는 서비스입니다. 회원가입·로그인, 토큰 재발급, 구글·네이버 소셜 로그인과 계정 연동, 임시 비밀번호, 회원 탈퇴, 팔로우를 직접 구현했고, 팀장으로 공통 응답 형식·에러 코드 단일 파일·브랜치 전략·PR 2인 승인을 운영했습니다.</p></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="frame"><img src="../img/web-pebble-swagger.jpg" alt="운영 중인 배포 서버의 API 문서 (Swagger, 2026-12-01 캡처)"></div><figcaption>운영 중인 배포 서버의 API 문서 (Swagger, 2026-12-01 캡처)</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/web-pebble-login.jpg" alt="로그인: 자체 로그인과 구글 · 네이버 소셜 로그인 (제가 만든 인증 API를 씀)"></div><figcaption>로그인: 자체 로그인과 구글 · 네이버 소셜 로그인 (제가 만든 인증 API를 씀)</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/web-pebble-signup.jpg" alt="회원가입"></div><figcaption>회원가입</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/web-pebble-auth.jpg" alt="제가 맡은 Auth · User 도메인 API"></div><figcaption>제가 맡은 Auth · User 도메인 API</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/umc-best.jpg" alt="UMC 10기 Node.js 베스트 파트원 증서 (닉네임은 가림)"></div><figcaption>UMC 10기 Node.js 베스트 파트원 증서 (닉네임은 가림)</figcaption></figure></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="board"><div><b>12</b><span>6인 팀이 구현·배포한 도메인</span></div><div><b>13 · 17</b><span>Prisma 모델 · 마이그레이션</span></div><div><b>Best</b><span>UMC 10기 Node.js 파트원 선정</span></div></div></figure></div>
+  
+  <section class="case" id="c1" data-reveal>
+    <div class="case-h"><span class="num">01</span><h2>토큰 회전이 실제로는 돌지 않았다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">토큰 재발급을 같은 초 안에 두 번 부르면 같은 refresh 토큰이 나와 토큰 회전이 무력화됐습니다.</dd><dt class="c">원인</dt><dd class="c">JWT 발급 시각(iat)이 초 단위라, 같은 초에는 내용과 서명이 같아졌습니다.</dd><dt class="s">해결</dt><dd class="s">고유 ID(jti)를 넣어 매번 다른 토큰이 나오게 하고, 조건부 갱신(CAS)으로 동시 요청 중 한 건만 성공하게 했습니다.</dd><dt class="r">결과</dt><dd class="r">재발급마다 다른 토큰, 동시 요청은 한 건만 통과</dd></dl>
+  </section>
+  <section class="case" id="c2" data-reveal>
+    <div class="case-h"><span class="num">02</span><h2>메일이 실패하면 비밀번호만 바뀌었다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">임시 비밀번호 메일 발송이 실패하면 비밀번호만 바뀌고 사용자는 새 값을 받지 못했습니다.</dd><dt class="s">해결</dt><dd class="s">발송 실패 시 이전 해시로 되돌리는 보상 처리를 넣었습니다.</dd><dt class="r">결과</dt><dd class="r">메일 발송이 실패해도 기존 비밀번호로 로그인 가능</dd></dl>
+  </section>
+  <section class="case" id="c3" data-reveal>
+    <div class="case-h"><span class="num">03</span><h2>내 미들웨어가 남의 공개 API를 막았다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">제 인증 미들웨어가 다른 팀원의 공개 API까지 막았습니다.</dd><dt class="s">해결</dt><dd class="s">미들웨어를 경로 한정으로 적용하고, 이 규칙을 팀 컨벤션에 추가했습니다.</dd><dt class="r">결과</dt><dd class="r">12개 도메인 배포, DemoDay 완료. 팀 트러블슈팅 기록 6건 중 3건 작성</dd></dl>
+  </section>
+  <a class="nextbig" href="glife.html"><small>다음 작업</small><b>GLife <i>→</i></b></a>
+  <footer><span>Designed &amp; built by 하은현</span><span>© 2026</span></footer>
+</main>
+<aside class="col-r">
+  <div>
+    <div class="status"><i></i>신입 구직 중 · 백엔드 · 인프라 · 임베디드</div>
+    <a class="next-mini" href="glife.html"><div class="frame"><svg class="illust" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="일러스트: 손등에 릴리패드 아두이노, 손가락마다 플렉스 센서, 전도성 실과 실리콘 고정점, 손목 IMU가 달린 장갑 (실물 사진 아님)" xmlns="http://www.w3.org/2000/svg"><title>일러스트: 손등에 릴리패드 아두이노, 손가락마다 플렉스 센서, 전도성 실과 실리콘 고정점, 손목 IMU가 달린 장갑 (실물 사진 아님)</title><defs><filter id="sh-glife" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter></defs><rect width="1600" height="1000" fill="#e9eae4"/><ellipse cx="820" cy="610" rx="420" ry="300" fill="#5c6152" opacity=".26" filter="url(#sh-glife)"/><g transform="translate(800 560) rotate(-14) scale(1.02)"><rect x="-150" y="220" width="300" height="190" rx="36" fill="#4a4f57"/><line x1="-140" y1="240" x2="140" y2="240" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="264" x2="140" y2="264" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="288" x2="140" y2="288" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="312" x2="140" y2="312" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="336" x2="140" y2="336" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="360" x2="140" y2="360" stroke="#565b63" stroke-width="3"/><line x1="-140" y1="384" x2="140" y2="384" stroke="#565b63" stroke-width="3"/><rect x="-200" y="-170" width="400" height="430" rx="130" fill="#3a3e45"/><rect x="-189.0" y="-410" width="78" height="290" rx="39.0" fill="#3a3e45" transform="rotate(-8 -150 -160)"/><rect x="-96.0" y="-475" width="82" height="340" rx="41.0" fill="#3a3e45" transform="rotate(-2 -55 -175)"/><rect x="-1.0" y="-455" width="82" height="325" rx="41.0" fill="#3a3e45" transform="rotate(3 40 -170)"/><rect x="92.0" y="-380" width="76" height="270" rx="38.0" fill="#3a3e45" transform="rotate(9 130 -150)"/><rect x="-40" y="-60" width="80" height="230" rx="40" fill="#3a3e45" transform="rotate(-52 -190 60) translate(-190 -10)"/><g transform="rotate(-8 -150 -160)"><rect x="-162" y="-380" width="24" height="240" rx="6" fill="#1b1d20"/><rect x="-162" y="-156" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(-2 -55 -175)"><rect x="-67" y="-445" width="24" height="290" rx="6" fill="#1b1d20"/><rect x="-67" y="-171" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(3 40 -170)"><rect x="28" y="-425" width="24" height="275" rx="6" fill="#1b1d20"/><rect x="28" y="-166" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(9 130 -150)"><rect x="118" y="-350" width="24" height="220" rx="6" fill="#1b1d20"/><rect x="118" y="-146" width="24" height="26" rx="4" fill="#c9ccd0"/></g><g transform="rotate(-52 -190 60) translate(-190 -10)"><rect x="-12" y="-40" width="24" height="170" rx="6" fill="#1b1d20"/><rect x="-12" y="130" width="24" height="24" rx="4" fill="#c9ccd0"/></g><path d="M-145.8,-130.3 Q-52.9,-25.1 -40.8,-22.1" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-145.8" cy="-130.3" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M-54.0,-145.0 Q-7.0,-32.5 -15.1,-26.2" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-54.0" cy="-145.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M38.4,-140.0 Q39.2,-30.0 10.8,-24.8" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="38.4" cy="-140.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M125.3,-120.4 Q82.7,-20.2 35.1,-19.3" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="125.3" cy="-120.4" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><path d="M-150.0,120.0 Q-55.0,100.0 -42.0,48.0" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6" stroke-linecap="round"/><ellipse cx="-150.0" cy="120.0" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/><circle cx="0" cy="20" r="86" fill="#6a2c9e" stroke="#4c1f73" stroke-width="3"/><circle cx="72.0" cy="20.0" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="64.9" cy="51.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="44.9" cy="76.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="16.0" cy="90.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-16.0" cy="90.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-44.9" cy="76.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-64.9" cy="51.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-72.0" cy="20.0" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-64.9" cy="-11.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-44.9" cy="-36.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="-16.0" cy="-50.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="16.0" cy="-50.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="44.9" cy="-36.3" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><circle cx="64.9" cy="-11.2" r="9" fill="#d9dce0" stroke="#9ea3a9" stroke-width="1.5"/><rect x="-26" y="-6" width="52" height="52" rx="4" fill="#15161a" transform="rotate(45 0 20)"/><rect x="-48" y="262" width="96" height="70" rx="6" fill="#1f5fbf" stroke="#133b78" stroke-width="2"/><rect x="-14" y="282" width="28" height="28" rx="2" fill="#15161a"/><path d="M0,262 Q-30,190 0,106" fill="none" stroke="#c7cbd1" stroke-width="3.5" stroke-dasharray="9 6"/><ellipse cx="0" cy="262" rx="16" ry="11" fill="#ffffff" fill-opacity=".45" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"/></g></svg><span class="aibadge">일러스트 · 실물 아님</span></div>
+      <div class="reel-cap"><span>다음 작업 · <b>GLife</b></span><span class="g">→</span></div></a>
+    <div class="side-sec"><h3>요즘 하는 일</h3><ul class="now"><li><b>Align-it</b><span>졸업작품 마무리 · DB · 인프라</span></li><li><b>SchemaForge</b><span>개발과 젯슨 서버 운영</span></li><li><b>K1A1 RC 탱크</b><span>3D 설계, 출력 전</span></li><li><b>AI 기초</b><span>11단원 공부, 연말까지</span></li></ul></div>
+    <div class="side-sec"><h3>학력 · 자격</h3><ul class="now">
+      <li><b>동양미래대학교</b><span>컴퓨터소프트웨어공학과 · 졸업 예정</span></li>
+      <li><b>국가기술자격</b><span>전자캐드기능사 · 전자기능사</span></li>
+    </ul></div>
+  </div>
+  <div class="contact">
+    <div><a class="ul" href="mailto:gkdmsgus0422@gmail.com">gkdmsgus0422@gmail.com</a><br><a class="ul g" href="https://github.com/gkdmsgus">github.com/gkdmsgus</a></div>
+    <span class="g">© 2026</span>
+  </div>
+</aside>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

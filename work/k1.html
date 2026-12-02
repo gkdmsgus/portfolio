@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K1A1 RC 탱크 · 하은현 포트폴리오</title>
+<meta name="description" content="도면을 믿지 않고 재고 검사해서, 펜더 간섭과 궤도 처짐을 출력 전에 해결.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="K1A1 RC 탱크 · 하은현 포트폴리오">
+<meta property="og:description" content="도면을 믿지 않고 재고 검사해서, 펜더 간섭과 궤도 처짐을 출력 전에 해결.">
+<meta property="og:image" content="https://gkdmsgus.github.io/portfolio/img/og.jpg">
+<meta property="og:url" content="https://gkdmsgus.github.io/portfolio/work/k1.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="work">
+<header class="top">
+  <div class="brand"><a href="../index.html">◆ 하은현</a></div>
+  <div><nav><a class="ul on" href="../index.html#work">작업</a>, <a class="ul" href="../index.html#skills">기술</a>, <a class="ul" href="../index.html#awards">수상·자격</a>, <a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락</a></nav></div>
+  <div class="right"><span id="clock">서울</span><a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락하기</a></div>
+</header>
+<div class="grid">
+<aside class="col-l">
+  <div>
+    <a class="back" href="../index.html#work">← 전체 작업</a>
+    <h1 class="p-name">K1A1 RC 탱크</h1>
+    <div><span class="kind hw">하드웨어</span></div>
+    <ul class="meta"><li><span class="k">기간</span><span>2026.11 ~ 진행 중</span></li><li><span class="k">역할</span><span>설계 단독</span></li><li><span class="k">팀</span><span>개인</span></li><li><span class="k">기술</span><span>Python · trimesh · shapely · manifold3d · 3D 프린팅 · (예정) Arduino · A4988</span></li></ul>
+  </div>
+  <ul class="toc"><li><a href="#c1"><b>01</b>도면에 자 눈금이 없었다</a></li><li><a href="#c2"><b>02</b>도면대로면 펜더가 궤도에 닿았다</a></li><li><a href="#c3"><b>03</b>바퀴가 올라가면 궤도가 처졌다</a></li></ul>
+</aside>
+
+<main class="col-c">
+  <div class="p-hero" data-reveal><figure style="margin:0"><div class="frame" style="aspect-ratio:auto"><img src="../img/k1-side.jpg" alt="주행부 옆면 설계 (mm): 실선 정지 · 점선 늘어짐 · 점 눌림, 파란 선은 트레일링 암" style="height:auto"></div><figcaption class="g" style="font-size:12.5px;padding-top:7px">주행부 옆면 설계 (mm): 실선 정지 · 점선 늘어짐 · 점 눌림, 파란 선은 트레일링 암</figcaption></figure></div>
+  <div class="p-head" data-reveal><h1>도면을 믿지 않고, 재고 검사해서 맞추기</h1><p>골판지 도면을 3D 프린트용으로 다시 설계하는 개인 프로젝트입니다. 치수를 코드 상수로 관리하며 STL을 만들고, 출력판 180 mm에 맞게 나누고 간섭을 검사합니다.</p></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-tensioner.jpg" alt="아이들러 텐셔너: 정지 상태와 바퀴가 눌린 상태 비교"></div><figcaption>아이들러 텐셔너: 정지 상태와 바퀴가 눌린 상태 비교</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/k1-upper-hull-assembly.jpg" alt="윗 차체 조립 모습 (여러 방향)"></div><figcaption>윗 차체 조립 모습 (여러 방향)</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/k1-lower-hull-full.jpg" alt="아래 차체 전체 (여러 방향)"></div><figcaption>아래 차체 전체 (여러 방향)</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-suspension-3d.jpg" alt="서스펜션 3D: 바퀴 없이 · 바퀴 포함"></div><figcaption>서스펜션 3D: 바퀴 없이 · 바퀴 포함</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-suspension-side.jpg" alt="한 바퀴의 서스펜션: 늘어짐 · 정지 · 눌림"></div><figcaption>한 바퀴의 서스펜션: 늘어짐 · 정지 · 눌림</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-running-gear-parts.jpg" alt="주행부 부품: 바퀴 · 아이들러 · 스프로킷 · 궤도 한 칸"></div><figcaption>주행부 부품: 바퀴 · 아이들러 · 스프로킷 · 궤도 한 칸</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-upper-hull-parts.jpg" alt="윗 차체 옆판 조각 (출력 자세)"></div><figcaption>윗 차체 옆판 조각 (출력 자세)</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-lower-hull-parts.jpg" alt="아래 차체 조각 (출력판 180 mm에 맞게 분할)"></div><figcaption>아래 차체 조각 (출력판 180 mm에 맞게 분할)</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/k1-suspension-test-pack.jpg" alt="서스펜션 시험 출력 묶음"></div><figcaption>서스펜션 시험 출력 묶음</figcaption></figure></div>
+  
+  
+  <section class="case" id="c1" data-reveal>
+    <div class="case-h"><span class="num">01</span><h2>도면에 자 눈금이 없었다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">도면에 자 눈금이 없어 처음 잡은 축척이 틀렸습니다.</dd><dt class="s">해결</dt><dd class="s">제작 영상 속 커팅 매트 1 cm 격자로 원근을 보정해 치수를 다시 쟀습니다.</dd><dt class="r">결과</dt><dd class="r">교차점 216개, 오차 중앙값 0.17 mm로 바퀴 홈 간격 51.2 mm 확정</dd></dl>
+  </section>
+  <section class="case" id="c2" data-reveal>
+    <div class="case-h"><span class="num">02</span><h2>도면대로면 펜더가 궤도에 닿았다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">치마판 앞 계단 51.8 mm가 궤도 윗면 53.6 mm보다 낮아, 도면대로면 앞 펜더가 궤도에 닿았습니다.</dd><dt class="s">해결</dt><dd class="s">펜더 밑면 높이를 제한하고 간섭 검사를 코드로 돌렸습니다.</dd><dt class="r">결과</dt><dd class="r">최소 간격 2.0 mm 확인</dd></dl>
+  </section>
+  <section class="case" id="c3" data-reveal>
+    <div class="case-h"><span class="num">03</span><h2>바퀴가 올라가면 궤도가 처졌다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">끝 바퀴가 올라가면 궤도가 처져 톱니를 넘을 수 있었습니다.</dd><dt class="s">해결</dt><dd class="s">바퀴 상태별 궤도 길이를 계산해 확인하고 스프링 아이들러 텐셔너를 추가했습니다.</dd><dt class="r">결과</dt><dd class="r">바퀴가 눌리면 스프링이 아이들러를 3.95 mm 밀어 궤도를 당기도록 설계 (출력 전)</dd></dl>
+  </section>
+  <a class="nextbig" href="schemaforge.html"><small>다음 작업</small><b>SchemaForge <i>→</i></b></a>
+  <footer><span>Designed &amp; built by 하은현</span><span>© 2026</span></footer>
+</main>
+<aside class="col-r">
+  <div>
+    <div class="status"><i></i>신입 구직 중 · 백엔드 · 인프라 · 임베디드</div>
+    <a class="next-mini" href="schemaforge.html"><div class="frame"><img src="../img/web-schemaforge.jpg" alt="공개 화면: 첫 페이지에서 실제 출력한 모터 드라이버 기판을 보여 줌 (2026-12-01 캡처)"></div>
+      <div class="reel-cap"><span>다음 작업 · <b>SchemaForge</b></span><span class="g">→</span></div></a>
+    <div class="side-sec"><h3>요즘 하는 일</h3><ul class="now"><li><b>Align-it</b><span>졸업작품 마무리 · DB · 인프라</span></li><li><b>SchemaForge</b><span>개발과 젯슨 서버 운영</span></li><li><b>K1A1 RC 탱크</b><span>3D 설계, 출력 전</span></li><li><b>AI 기초</b><span>11단원 공부, 연말까지</span></li></ul></div>
+    <div class="side-sec"><h3>학력 · 자격</h3><ul class="now">
+      <li><b>동양미래대학교</b><span>컴퓨터소프트웨어공학과 · 졸업 예정</span></li>
+      <li><b>국가기술자격</b><span>전자캐드기능사 · 전자기능사</span></li>
+    </ul></div>
+  </div>
+  <div class="contact">
+    <div><a class="ul" href="mailto:gkdmsgus0422@gmail.com">gkdmsgus0422@gmail.com</a><br><a class="ul g" href="https://github.com/gkdmsgus">github.com/gkdmsgus</a></div>
+    <span class="g">© 2026</span>
+  </div>
+</aside>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 640 260" role="img" aria-label="리니어 레일 운반 구조 개략도">
+          <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0f0f0f"/></marker></defs>
+          <g font-family="Pretendard, Malgun Gothic, sans-serif" font-size="14">
+            <line x1="30" y1="50" x2="610" y2="50" stroke="#0f0f0f" stroke-width="4"/>
+            <text x="30" y="34" fill="#5f6166">리니어 레일 (1축 이동)</text>
+            <rect x="262" y="58" width="116" height="48" fill="#fff" stroke="#0f0f0f" stroke-width="1.6"/>
+            <text x="292" y="88" fill="#0f0f0f">투입구</text>
+            <line x1="262" y1="106" x2="240" y2="132" stroke="#0f0f0f" stroke-width="2.4"/>
+            <text x="392" y="124" fill="#0f0f0f">서보가 바닥을 열어 투하</text>
+            <line x1="392" y1="82" x2="470" y2="82" stroke="#0f0f0f" stroke-width="1.4" marker-end="url(#ar)"/>
+            <line x1="248" y1="82" x2="170" y2="82" stroke="#0f0f0f" stroke-width="1.4" marker-end="url(#ar)"/>
+            <line x1="320" y1="140" x2="320" y2="250" stroke="#b42318" stroke-dasharray="4 4"/>
+            <text x="328" y="246" fill="#b42318">목표 위치에 정확히 멈추기</text>
+            <g fill="#fff" stroke="#0f0f0f" stroke-width="1.4"><rect x="60" y="150" width="140" height="80"/><rect x="250" y="150" width="140" height="80"/><rect x="440" y="150" width="140" height="80"/></g>
+            <g fill="#5f6166"><text x="120" y="195">칸</text><text x="310" y="195">칸</text><text x="500" y="195">칸</text></g>
+          </g>
+        </svg>

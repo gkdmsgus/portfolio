@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftBank Hackathon · 하은현 포트폴리오</title>
+<meta name="description" content="통합 전날 상대 파트 코드를 내 서버에 그대로 돌려, 결함 2종을 연결 전에 발견.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SoftBank Hackathon · 하은현 포트폴리오">
+<meta property="og:description" content="통합 전날 상대 파트 코드를 내 서버에 그대로 돌려, 결함 2종을 연결 전에 발견.">
+<meta property="og:image" content="https://gkdmsgus.github.io/portfolio/img/og.jpg">
+<meta property="og:url" content="https://gkdmsgus.github.io/portfolio/work/softbank.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body class="work">
+<header class="top">
+  <div class="brand"><a href="../index.html">◆ 하은현</a></div>
+  <div><nav><a class="ul on" href="../index.html#work">작업</a>, <a class="ul" href="../index.html#skills">기술</a>, <a class="ul" href="../index.html#awards">수상·자격</a>, <a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락</a></nav></div>
+  <div class="right"><span id="clock">서울</span><a class="ul" href="mailto:gkdmsgus0422@gmail.com">연락하기</a></div>
+</header>
+<div class="grid">
+<aside class="col-l">
+  <div>
+    <a class="back" href="../index.html#work">← 전체 작업</a>
+    <h1 class="p-name">SoftBank Hackathon</h1>
+    <div><span class="kind be">백엔드</span></div>
+    <ul class="meta"><li><span class="k">기간</span><span>2026.09 ~ 2026.10</span></li><li><span class="k">역할</span><span>백엔드 (Spring Boot)</span></li><li><span class="k">팀</span><span>6인 (팀 Daisy)</span></li><li><span class="k">기술</span><span>Java · Spring Boot · PostgreSQL 17 · Flyway · SSE · Docker</span></li><li><span class="k">링크</span><span><a class="ul" href="https://github.com/Softbank-Hackathon-2026-Team-Daisy/daisy">팀 저장소 ↗</a><br></span></li></ul>
+  </div>
+  <ul class="toc"><li><a href="#c1"><b>01</b>두 파트가 통합 전날까지 맞물려 본 적이 없었다</a></li><li><a href="#c2"><b>02</b>화면 문구가 배포 재시도를 깨뜨릴 뻔했다</a></li></ul>
+</aside>
+
+<main class="col-c">
+  <div class="p-hero" data-reveal><figure style="margin:0"><div class="frame" style="aspect-ratio:auto"><img src="../img/web-daisy-overview.jpg" alt="팀 웹 화면 · 개요: 환경별 현재 버전과 같은 이미지인지 검증 (대회 뒤 서비스가 내려가 목업 데이터로 로컬 실행, 사용자 이름은 가림)" style="height:auto"></div><figcaption class="g" style="font-size:12.5px;padding-top:7px">팀 웹 화면 · 개요: 환경별 현재 버전과 같은 이미지인지 검증 (대회 뒤 서비스가 내려가 목업 데이터로 로컬 실행, 사용자 이름은 가림)</figcaption></figure></div>
+  <div class="p-head" data-reveal><h1>연결해 보기 전에, 상대 코드를 내 서버에 그대로 돌려 보기</h1><p>온프레미스와 클라우드에 같은 상태의 앱을 배포하는 시스템입니다. 배포 요청 접수, 상태 전달(SSE), 롤백 지시 API를 맡았습니다. 기능마다 스펙을 먼저 쓰고, 실제 PostgreSQL에 서버를 띄워 검증 표를 채운 뒤 PR을 올렸습니다. 아래 웹 화면은 팀 프론트엔드이고, 저는 이 화면이 부르는 서버 API를 맡았습니다.</p></div>
+  <div class="gallery"><figure data-reveal><div class="frame"><img src="../img/web-daisy-targets.jpg" alt="배포할 환경 고르기"></div><figcaption>배포할 환경 고르기</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/web-daisy-progress.jpg" alt="여러 환경에 동시에 배포되는 진행 화면과 로그"></div><figcaption>여러 환경에 동시에 배포되는 진행 화면과 로그</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/web-daisy-history.jpg" alt="배포 이력: 버전별 결과와 승인 상태"></div><figcaption>배포 이력: 버전별 결과와 승인 상태</figcaption></figure><figure data-reveal><div class="frame"><img src="../img/web-daisy-environments.jpg" alt="환경별 연결 상태와 구성"></div><figcaption>환경별 연결 상태와 구성</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/web-daisy-login.jpg" alt="로그인 화면 (예시 계정은 가림)"></div><figcaption>로그인 화면 (예시 계정은 가림)</figcaption></figure><figure class="wide" data-reveal><div class="frame"><img src="../img/softbank-architecture.jpg" alt="서류 전형 때 정리한 시스템 구조: 앱을 한 번 읽어 명세로 만들고, 배포 대상마다 어댑터가 옮긴다 (2026-09). 예선에서는 Jenkins · terraform으로 실제 3개 환경 배포까지 구현"></div><figcaption>서류 전형 때 정리한 시스템 구조: 앱을 한 번 읽어 명세로 만들고, 배포 대상마다 어댑터가 옮긴다 (2026-09). 예선에서는 Jenkins · terraform으로 실제 3개 환경 배포까지 구현</figcaption></figure></div>
+  <div class="gallery"><figure class="wide" data-reveal><div class="board"><div><b>15</b><span>머지된 담당 서버 PR</span></div><div><b>232</b><span>실제 PostgreSQL에 띄워 통과시킨 테스트 (PR #84)</span></div><div><b>3</b><span>웹 요청부터 실제 배포까지 시연한 환경</span></div></div></figure></div>
+  
+  <section class="case" id="c1" data-reveal>
+    <div class="case-h"><span class="num">01</span><h2>두 파트가 통합 전날까지 맞물려 본 적이 없었다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">백엔드와 인프라가 통합 전날까지 실제로 연결된 적이 없었습니다. 서버 테스트는 통과했지만, 제가 상상한 요청으로 통과한 것이었습니다.</dd><dt class="s">해결</dt><dd class="s">인프라 담당의 Jenkins 스크립트를 제 서버에 그대로 실행하고, 외부 의존만 같은 형식의 가짜로 바꾼 계약 검증 15항목을 만들었습니다. 처음 13개 중 2개만 통과했을 때 상대 결함으로 넘기지 않고 제 검증 스크립트의 작업 폴더 설정부터 고쳤습니다.</dd><dt class="r">결과</dt><dd class="r">15개 중 12개 통과, 남은 실패에서 ID 형식 400 거절 · 현재 배포 포인터 미갱신 결함을 통합 전에 발견</dd></dl>
+  </section>
+  <section class="case" id="c2" data-reveal>
+    <div class="case-h"><span class="num">02</span><h2>화면 문구가 배포 재시도를 깨뜨릴 뻔했다</h2></div>
+    <dl class="steps"><dt class="p">문제</dt><dd class="p">화면에 보일 환경 정보를 배포 설정에 넣자는 안이 나왔는데, 그 설정은 배포 입력 스냅샷과 재시도 검사에 쓰이는 값이었습니다.</dd><dt class="s">해결</dt><dd class="s">문구만 바꿔도 진행 중인 배포의 재시도가 409로 깨질 수 있어, 표시용 값은 서버 코드의 대상 표로 따로 뺐습니다.</dd><dt class="r">결과</dt><dd class="r">환경 정보 6필드 표시, 변환 코드를 지우면 테스트가 실패하는 것까지 확인</dd></dl>
+  </section>
+  <a class="nextbig" href="pebble.html"><small>다음 작업</small><b>Pebble <i>→</i></b></a>
+  <footer><span>Designed &amp; built by 하은현</span><span>© 2026</span></footer>
+</main>
+<aside class="col-r">
+  <div>
+    <div class="status"><i></i>신입 구직 중 · 백엔드 · 인프라 · 임베디드</div>
+    <a class="next-mini" href="pebble.html"><div class="frame"><img src="../img/web-pebble-landing.jpg" alt="팀 웹 화면 · 첫 페이지 (프론트 저장소를 받아 운영 API에 연결해 로컬 빌드, 로그인 전 화면)"></div>
+      <div class="reel-cap"><span>다음 작업 · <b>Pebble</b></span><span class="g">→</span></div></a>
+    <div class="side-sec"><h3>요즘 하는 일</h3><ul class="now"><li><b>Align-it</b><span>졸업작품 마무리 · DB · 인프라</span></li><li><b>SchemaForge</b><span>개발과 젯슨 서버 운영</span></li><li><b>K1A1 RC 탱크</b><span>3D 설계, 출력 전</span></li><li><b>AI 기초</b><span>11단원 공부, 연말까지</span></li></ul></div>
+    <div class="side-sec"><h3>학력 · 자격</h3><ul class="now">
+      <li><b>동양미래대학교</b><span>컴퓨터소프트웨어공학과 · 졸업 예정</span></li>
+      <li><b>국가기술자격</b><span>전자캐드기능사 · 전자기능사</span></li>
+    </ul></div>
+  </div>
+  <div class="contact">
+    <div><a class="ul" href="mailto:gkdmsgus0422@gmail.com">gkdmsgus0422@gmail.com</a><br><a class="ul g" href="https://github.com/gkdmsgus">github.com/gkdmsgus</a></div>
+    <span class="g">© 2026</span>
+  </div>
+</aside>
+</div>
+<script src="../site.js"></script>
+</body>
+</html>
