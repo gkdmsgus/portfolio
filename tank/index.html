@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#1b1f17">
+<title>K1A1 조종기</title>
+<style>
+  :root { --bg:#1b1f17; --panel:#262b20; --line:#3a4130; --text:#e9ecdf; --mute:#9aa18b; --olive:#6b7d3a; --olive2:#8fa34f; --fire:#d9452b; --ok:#5cc27a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+    font-family:system-ui, -apple-system, "Malgun Gothic", sans-serif; overflow:hidden;
+    user-select:none; -webkit-user-select:none; touch-action:none; }
+  .app { height:100%; display:grid; grid-template-rows:auto 1fr auto; padding:10px 14px; gap:8px; }
+  header { display:flex; align-items:center; gap:10px; }
+  .title { font-weight:700; letter-spacing:.5px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:#666; flex:none; }
+  .dot.on { background:var(--ok); box-shadow:0 0 8px var(--ok); }
+  #status { color:var(--mute); font-size:13px; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .app, main { min-width:0; max-width:100vw; }
+  button.connect { flex:none; background:var(--olive); color:#fff; border:0; border-radius:10px; padding:9px 14px; font-size:14px; font-weight:700; }
+  button.connect:active { background:var(--olive2); }
+  main { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:10px; min-height:0; }
+  .pad { display:grid; grid-template-columns:repeat(3, var(--k)); grid-template-rows:repeat(3, var(--k)); gap:8px;
+    --k:min(22vh, 18vw, 96px); justify-self:center; }
+  .key { border:2px solid var(--line); background:var(--panel); border-radius:16px; color:var(--text);
+    font-size:calc(var(--k) * .38); display:flex; align-items:center; justify-content:center; }
+  .key.down, .fire.down { transform:scale(.96); }
+  .key.down { background:var(--olive); border-color:var(--olive2); }
+  .key.stop { font-size:calc(var(--k) * .22); color:var(--mute); }
+  .up { grid-column:2; grid-row:1; } .left { grid-column:1; grid-row:2; } .mid { grid-column:2; grid-row:2; }
+  .right { grid-column:3; grid-row:2; } .down-k { grid-column:2; grid-row:3; }
+  .center { display:flex; flex-direction:column; align-items:center; gap:8px; min-width:120px; }
+  .readout { font-size:13px; color:var(--mute); text-align:center; line-height:1.5; }
+  .readout b { color:var(--text); font-size:16px; display:block; }
+  .fire { justify-self:center; width:min(40vh, 34vw, 170px); height:min(40vh, 34vw, 170px); border-radius:50%;
+    border:4px solid #7a2416; background:radial-gradient(circle at 40% 35%, #f06a4f, var(--fire) 60%, #a52c18);
+    color:#fff; font-weight:800; font-size:22px; letter-spacing:2px; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:4px; }
+  .fire small { font-size:11px; font-weight:500; letter-spacing:0; opacity:.85; }
+  .fire.down { background:radial-gradient(circle at 40% 35%, #ff8a6e, #ff5a3a 60%, #c23a20); box-shadow:0 0 24px #ff5a3a; }
+  footer { display:flex; gap:10px; align-items:center; font-size:12px; color:var(--mute); }
+  #log { flex:1; font-family:ui-monospace, Consolas, monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .disabled .key, .disabled .fire { opacity:.45; }
+  .warn { color:#f0b35a; }
+  .turret { display:flex; align-items:center; gap:8px; color:var(--mute); font-size:13px; }
+  .tkey { width:58px; height:58px; border-radius:14px; border:2px solid var(--line); background:var(--panel);
+    color:var(--text); font-size:26px; display:flex; align-items:center; justify-content:center; }
+  .tkey.down { background:#4a6a8a; border-color:#7fa3c7; transform:scale(.96); }
+  .disabled .tkey { opacity:.45; }
+  @media (orientation: portrait) {
+    main { grid-template-columns:1fr; grid-template-rows:auto auto auto; align-content:space-evenly; }
+    .pad { --k:min(24vw, 13vh, 96px); }
+    .fire { width:min(44vw, 24vh, 170px); height:min(44vw, 24vh, 170px); }
+    footer span:last-child { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="app disabled" id="app">
+  <header>
+    <span class="dot" id="dot"></span>
+    <span class="title">K1A1</span>
+    <span id="status">연결 안 됨</span>
+    <button class="connect" id="connect">블루투스 연결</button>
+  </header>
+  <main>
+    <div class="pad">
+      <div class="key up"     data-cmd="w" aria-label="전진">▲</div>
+      <div class="key left"   data-cmd="a" aria-label="왼쪽">◀</div>
+      <div class="key mid stop" data-cmd="x" aria-label="정지">정지</div>
+      <div class="key right"  data-cmd="d" aria-label="오른쪽">▶</div>
+      <div class="key down-k" data-cmd="s" aria-label="후진">▼</div>
+    </div>
+    <div class="center">
+      <div class="readout"><b id="state">정지</b>누르는 동안만 움직여요</div>
+      <div class="readout" id="shots">발사 0회</div>
+      <div class="turret">
+        <div class="tkey" data-cmd="q" aria-label="포탑 왼쪽">⟲</div>
+        <span>포탑</span>
+        <div class="tkey" data-cmd="e" aria-label="포탑 오른쪽">⟳</div>
+      </div>
+    </div>
+    <div class="fire" id="fire" aria-label="발사">FIRE<small>누르는 동안 발사</small></div>
+  </main>
+  <footer>
+    <span>받은 응답</span><span id="log">-</span>
+    <span>PC: W A S D · Q E 포탑 · 스페이스 = 발사</span>
+  </footer>
+</div>
+<script>
+// HM-10 (그리고 BT05 같은 호환 모듈)은 서비스 FFE0, 특성 FFE1 하나로 글자를 주고받는다
+const SERVICE = 0xffe0, CHAR = 0xffe1;
+const $ = id => document.getElementById(id);
+let ch = null, device = null, shots = 0, rx = '';
+const names = { w:'전진', s:'후진', a:'왼쪽 회전', d:'오른쪽 회전', x:'정지' };
+
+function setStatus(text, on) { $('status').textContent = text; $('dot').classList.toggle('on', !!on); $('app').classList.toggle('disabled', !on); }
+
+if (!navigator.bluetooth) {
+  setStatus('이 브라우저는 블루투스를 못 써요. 크롬(Chrome)으로 열어 주세요.', false);
+  $('status').classList.add('warn');
+}
+
+async function connect() {
+  try {
+    setStatus('기기 고르는 중…', false);
+    device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: [SERVICE] });
+    device.addEventListener('gattserverdisconnected', () => { ch = null; setStatus('연결 끊김 — 다시 연결을 눌러 주세요', false); });
+    setStatus('연결하는 중…', false);
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(SERVICE);
+    ch = await service.getCharacteristic(CHAR);
+    try {
+      await ch.startNotifications();
+      ch.addEventListener('characteristicvaluechanged', e => {
+        rx += new TextDecoder().decode(e.target.value);
+        const lines = rx.split(/\r?\n/); rx = lines.pop();
+        for (const l of lines) if (l.trim()) $('log').textContent = l.trim();
+      });
+    } catch (e) { /* 응답을 못 받아도 조종은 된다 */ }
+    setStatus((device.name || 'HM-10') + ' 연결됨', true);
+    send('x');
+  } catch (e) {
+    setStatus(e.name === 'NotFoundError' ? '기기를 고르지 않았어요' : '연결 실패: ' + e.message, false);
+  }
+}
+$('connect').addEventListener('click', connect);
+
+let queue = Promise.resolve();
+function send(c) {
+  if (!ch) return;
+  const data = new TextEncoder().encode(c);
+  // 쓰기가 겹치면 BLE가 오류를 내므로 한 줄로 세워서 보낸다
+  queue = queue.then(() => (ch.writeValueWithoutResponse ? ch.writeValueWithoutResponse(data) : ch.writeValue(data))).catch(() => {});
+}
+
+// 방향 패드: 누르면 그 방향, 떼면 정지
+let held = null;
+function press(el) {
+  const c = el.dataset.cmd; held = el;
+  document.querySelectorAll('.key').forEach(k => k.classList.toggle('down', k === el));
+  send(c); $('state').textContent = names[c];
+  if (navigator.vibrate) navigator.vibrate(15);
+}
+function release(el) {
+  if (held !== el) return;
+  held = null; el.classList.remove('down');
+  if (el.dataset.cmd !== 'x') { send('x'); }
+  $('state').textContent = '정지';
+}
+document.querySelectorAll('.key').forEach(el => {
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); press(el); });
+  el.addEventListener('pointerup', () => release(el));
+  el.addEventListener('pointercancel', () => release(el));
+});
+
+// 포탑: 누르는 동안 q(왼쪽)/e(오른쪽), 떼면 c(멈춤). 보드도 5초 지나면 스스로 멈춘다
+let tHeld = null;
+function tPress(el) { tHeld = el; el.classList.add('down'); send(el.dataset.cmd); if (navigator.vibrate) navigator.vibrate(10); }
+function tRelease(el) { if (tHeld !== el) return; tHeld = null; el.classList.remove('down'); send('c'); }
+document.querySelectorAll('.tkey').forEach(el => {
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); tPress(el); });
+  el.addEventListener('pointerup', () => tRelease(el));
+  el.addEventListener('pointercancel', () => tRelease(el));
+});
+
+// 발사: 누르는 동안 1, 떼면 0 (보드도 3초 지나면 스스로 끈다)
+const fire = $('fire'); let firing = false;
+function fireDown() { if (firing) return; firing = true; fire.classList.add('down'); send('1'); shots++; $('shots').textContent = '발사 ' + shots + '회'; if (navigator.vibrate) navigator.vibrate(40); }
+function fireUp() { if (!firing) return; firing = false; fire.classList.remove('down'); send('0'); }
+fire.addEventListener('pointerdown', e => { e.preventDefault(); fire.setPointerCapture(e.pointerId); fireDown(); });
+fire.addEventListener('pointerup', fireUp);
+fire.addEventListener('pointercancel', fireUp);
+
+// PC에서 시험할 때 키보드
+const keyMap = { w:'up', s:'down-k', a:'left', d:'right' };
+const tKeys = { q: 'q', e: 'e' };
+addEventListener('keydown', e => {
+  if (e.repeat) return;
+  if (tKeys[e.key.toLowerCase()]) { tPress(document.querySelector('.tkey[data-cmd="' + e.key.toLowerCase() + '"]')); return; }
+  if (e.code === 'Space') { e.preventDefault(); fireDown(); return; }
+  const k = keyMap[e.key.toLowerCase()]; if (k) press(document.querySelector('.' + k));
+});
+addEventListener('keyup', e => {
+  if (tKeys[e.key.toLowerCase()]) { tRelease(document.querySelector('.tkey[data-cmd="' + e.key.toLowerCase() + '"]')); return; }
+  if (e.code === 'Space') { fireUp(); return; }
+  const k = keyMap[e.key.toLowerCase()]; if (k) release(document.querySelector('.' + k));
+});
+// 화면을 벗어나면 멈춤
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (held) release(held); if (tHeld) tRelease(tHeld); fireUp(); send('x'); send('c'); } });
+addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>
